@@ -12,6 +12,11 @@ import { createFileManagerAdapter } from '../file-manager/registry.js';
 import { isToolActive, parseToolArgs } from '../editor/tool-state.js';
 import '../index.js';
 
+// The base styles of ProseMirror, which TipTap would otherwise inject in a <style> tag (`injectCSS`) that a strict
+// Content-Security-Policy refuses. Those of the libraries themselves, so that they follow their updates.
+import 'prosemirror-view/style/prosemirror.css';
+import 'prosemirror-gapcursor/style/gapcursor.css';
+
 const MIN_HEIGHT = 120;
 const RESIZE_STEP = 40;
 

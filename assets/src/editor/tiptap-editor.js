@@ -66,6 +66,9 @@ export default class TipTapEditor {
 
     this.#editor = new Editor({
       extensions: this.#getExtensions(translations, legacyStyles, trailingNode),
+      // The base styles come from the stylesheets of the libraries, imported by the controller: a <style> tag injected
+      // at runtime is refused by a strict Content-Security-Policy.
+      injectCSS: false,
       ...tiptapOptions,
       editorProps: {
         ...tiptapOptions.editorProps,

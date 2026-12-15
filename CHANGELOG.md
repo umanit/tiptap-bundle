@@ -7,6 +7,13 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The editor no longer injects a `<style>` tag at runtime (TipTap's `injectCSS`), which a strict Content-Security-Policy
+  refuses without a nonce. The base styles of ProseMirror are imported from `prosemirror-view` and `prosemirror-gapcursor`
+  instead. With AssetMapper, require `prosemirror-view/style/prosemirror.css` and
+  `prosemirror-gapcursor/style/gapcursor.css` in the importmap.
+
 ## [1.0.0] - 2026-12-15
 
 First release.

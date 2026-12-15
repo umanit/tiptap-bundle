@@ -28,6 +28,13 @@ describe('TipTapEditor', () => {
     expect(document.querySelector('.ProseMirror').classList.contains('umanit-tiptap__content')).toBe(true);
   });
 
+  it('does not inject a <style> tag, which a strict CSP would refuse', () => {
+    create('<p>Hello</p>');
+
+    expect(document.querySelector('style[data-tiptap-style]')).toBeNull();
+    expect(document.head.querySelectorAll('style')).toHaveLength(0);
+  });
+
   it('exposes and updates the content', () => {
     create('<p>Hello</p>');
     editor.setContent('<p>World</p>');

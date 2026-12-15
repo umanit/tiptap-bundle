@@ -71,7 +71,9 @@
     "@tiptap/extension-text-align": "^3.13.0",
     "@tiptap/extensions": "^3.13.0",
     "@tiptap/pm": "^3.13.0",
-    "@tiptap/starter-kit": "^3.13.0"
+    "@tiptap/starter-kit": "^3.13.0",
+    "prosemirror-gapcursor": "^1.4.1",
+    "prosemirror-view": "^1.42.6"
   },
   "peerDependencies": {
     "@hotwired/stimulus": "^3.0.0",
