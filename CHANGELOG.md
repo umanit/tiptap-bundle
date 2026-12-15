@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-15
+
 ### Fixed
 
 - The editor no longer injects a `<style>` tag at runtime (TipTap's `injectCSS`), which a strict Content-Security-Policy
@@ -40,5 +42,6 @@ First release.
   registered by the bundle itself when `doctrine/doctrine-migrations-bundle` is installed.
 - Translations in `en` and `fr`, plus 33 more locales.
 
-[Unreleased]: https://github.com/umanit/tiptap-bundle/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/umanit/tiptap-bundle/compare/1.0.1...HEAD
+[1.0.1]: https://github.com/umanit/tiptap-bundle/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/umanit/tiptap-bundle/releases/tag/1.0.0
