@@ -51,7 +51,7 @@ final class ContentSourceRegistryTest extends TestCase
     public function testUnknownSourceIsRejected(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Unknown content source "nope.nope". Known sources: a.body.');
+        $this->expectExceptionMessageIsOrContains('Unknown content source "nope.nope". Known sources: a.body.');
 
         $this->registry([new FakeContentSource('a.body')])->getSources(null, ['nope.nope']);
     }

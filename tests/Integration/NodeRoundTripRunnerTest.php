@@ -89,7 +89,7 @@ final class NodeRoundTripRunnerTest extends TestCase
     public function testMissingLegacyStylesFileIsReported(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('legacy styles file cannot be found');
+        $this->expectExceptionMessageIsOrContains('legacy styles file cannot be found');
 
         iterator_to_array($this->runner()->run($this->contents(['<p>x</p>']), 1, '/nope/legacy-styles.json'));
     }
@@ -97,7 +97,7 @@ final class NodeRoundTripRunnerTest extends TestCase
     public function testMissingScriptIsReported(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('cannot be found');
+        $this->expectExceptionMessageIsOrContains('cannot be found');
 
         iterator_to_array(new NodeRoundTripRunner('/nope/roundtrip.js')->run($this->contents(['<p>x</p>'])));
     }
@@ -105,7 +105,7 @@ final class NodeRoundTripRunnerTest extends TestCase
     public function testNodeFailureIsReported(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('stopped');
+        $this->expectExceptionMessageIsOrContains('stopped');
 
         // Speaks the protocol of the bundle, then exits without answering
         $runner = new NodeRoundTripRunner(__DIR__ . '/../../assets/tests/fixtures/round-trip-dying-script.js');
@@ -116,7 +116,7 @@ final class NodeRoundTripRunnerTest extends TestCase
     public function testAScriptWhichCannotBeStartedIsReported(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('cannot be started');
+        $this->expectExceptionMessageIsOrContains('cannot be started');
 
         // `false` exits at once
         iterator_to_array(new NodeRoundTripRunner(self::SCRIPT, 'false')->run($this->contents(['<p>x</p>']), 1));
@@ -125,7 +125,7 @@ final class NodeRoundTripRunnerTest extends TestCase
     public function testAScriptWhichSpeaksAnotherProtocolIsRefused(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'speaks the protocol "0" while the bundle expects the version ' . RoundTripProtocol::VERSION,
         );
 
@@ -138,7 +138,7 @@ final class NodeRoundTripRunnerTest extends TestCase
     public function testAScriptWhichDoesNotTellItsProtocolIsRefused(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('speaks the protocol "unknown"');
+        $this->expectExceptionMessageIsOrContains('speaks the protocol "unknown"');
 
         // Exits successfully and says nothing, as a script from before the version existed would do
         iterator_to_array(new NodeRoundTripRunner(self::SCRIPT, 'true')->run($this->contents(['<p>x</p>']), 1));

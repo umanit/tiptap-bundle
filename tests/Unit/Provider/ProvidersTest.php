@@ -63,7 +63,7 @@ final class ProvidersTest extends TestCase
     public function testUnknownNameIsRejected(callable $call, string $message): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage($message);
+        $this->expectExceptionMessageIsOrContains($message);
 
         $call();
     }

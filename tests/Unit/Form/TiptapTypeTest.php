@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Umanit\TiptapBundle\Tests\Unit\Form;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormFactoryBuilder;
@@ -12,6 +13,7 @@ use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Umanit\TiptapBundle\Form\Type\TiptapType;
 
 #[CoversClass(TiptapType::class)]
+#[AllowMockObjectsWithoutExpectations]
 final class TiptapTypeTest extends TypeTestCase
 {
     public function testDefaultOptionsAreExposedToTheView(): void

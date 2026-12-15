@@ -90,7 +90,7 @@ final class ColumnStorageTest extends TestCase
         $this->assertInstanceOf(JsonColumnStorage::class, $registry->get('json'));
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Known storages: scalar, json');
+        $this->expectExceptionMessageIsOrContains('Known storages: scalar, json');
 
         $registry->get('hstore');
     }

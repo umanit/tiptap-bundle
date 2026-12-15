@@ -151,12 +151,15 @@ class AuditReport
 
             \usort($categories, static fn(array $a, array $b): int => $b['values'] <=> $a['values']);
 
-            foreach ($categories as &$category) {
-                \arsort($category['signals']);
-                $category['examples'] = \array_values($category['examples']);
-            }
+            $categories = \array_map(
+                static function (array $category): array {
+                    \arsort($category['signals']);
+                    $category['examples'] = \array_values($category['examples']);
 
-            unset($category);
+                    return $category;
+                },
+                $categories,
+            );
 
             $sources[$name] = [
                 ...$source,

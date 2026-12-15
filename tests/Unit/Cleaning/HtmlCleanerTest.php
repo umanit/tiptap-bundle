@@ -41,6 +41,16 @@ use Umanit\TiptapBundle\Cleaning\StyleDeclarations;
 final class HtmlCleanerTest extends TestCase
 {
     /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideContentsToClean(): iterable
+    {
+        foreach (self::provideCleanedContents() as $name => [$html]) {
+            yield $name => [$html];
+        }
+    }
+
+    /**
      * @return iterable<string, array{string, string, list<string>}>
      */
     public static function provideCleanedContents(): iterable
@@ -185,7 +195,7 @@ final class HtmlCleanerTest extends TestCase
         $this->assertEqualsCanonicalizing($rules, \array_keys($result->changes));
     }
 
-    #[DataProvider('provideCleanedContents')]
+    #[DataProvider('provideContentsToClean')]
     public function testCleaningTwiceIsCleaningOnce(string $html): void
     {
         $once = $this->cleaner()->clean($html);
