@@ -4,9 +4,6 @@ Standalone [TipTap](https://tiptap.dev) rich text editor for Symfony: Twig compo
 type, plus the tooling to migrate existing contents written with another editor (CKEditor…). No dependency on Bootstrap
 or on any application framework.
 
-> **Status:** work in progress. Nothing is stable yet and the package is not released: see the
-> [changelog](CHANGELOG.md).
-
 ## Requirements
 
 - PHP `^8.4` with `ext-dom` and `ext-libxml` (a hard requirement: the cleaning relies on the HTML5 parser
