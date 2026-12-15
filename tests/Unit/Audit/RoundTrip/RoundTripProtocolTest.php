@@ -150,7 +150,7 @@ final class RoundTripProtocolTest extends TestCase
     public function testAMalformedResponseIsRefused(string $line, string $message): void
     {
         $this->expectException(\UnexpectedValueException::class);
-        $this->expectExceptionMessageIsOrContains($message);
+        $this->expectExceptionMessageMatches('/' . \preg_quote($message, '/') . '/');
 
         RoundTripProtocol::decodeResponse($line);
     }

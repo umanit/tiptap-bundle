@@ -188,7 +188,7 @@ final class ContentMigratorTest extends TestCase
     public function testNothingIsWrittenWithoutAPlaceToSaveTheContents(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessageIsOrContains('nowhere to save');
+        $this->expectExceptionMessageMatches('/' . \preg_quote('nowhere to save', '/') . '/');
 
         $source = new InMemoryWritableSource('article.body', ['1' => ['' => '<p>x</p>']]);
 

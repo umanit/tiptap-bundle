@@ -43,7 +43,7 @@ final class ToolTest extends TestCase
     public function testToolHasACommandOrAComponent(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessageIsOrContains('not both nor none');
+        $this->expectExceptionMessageMatches('/' . \preg_quote('not both nor none', '/') . '/');
 
         new Tool('highlight', 'Highlight');
     }
@@ -51,7 +51,7 @@ final class ToolTest extends TestCase
     public function testToolCannotHaveBothACommandAndAComponent(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessageIsOrContains('not both nor none');
+        $this->expectExceptionMessageMatches('/' . \preg_quote('not both nor none', '/') . '/');
 
         new Tool('highlight', 'Highlight', command: 'toggleHighlight', component: 'App:Highlight');
     }
@@ -59,7 +59,7 @@ final class ToolTest extends TestCase
     public function testActiveStateNeedsACommand(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessageIsOrContains('no command');
+        $this->expectExceptionMessageMatches('/' . \preg_quote('no command', '/') . '/');
 
         new Tool('palette', 'Palette', component: 'App:Palette', active: ['name' => 'palette']);
     }
@@ -67,7 +67,7 @@ final class ToolTest extends TestCase
     public function testActiveStateRefusesUnknownKeys(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessageIsOrContains('unknown keys: nope');
+        $this->expectExceptionMessageMatches('/' . \preg_quote('unknown keys: nope', '/') . '/');
 
         new Tool('highlight', 'Highlight', command: 'toggleHighlight', active: ['name' => 'highlight', 'nope' => 1]);
     }
@@ -94,7 +94,7 @@ final class ToolTest extends TestCase
         $tool = new Tool('palette', 'Palette', component: 'App:Palette', context: ['name' => 'nope']);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessageIsOrContains('reads "nope"');
+        $this->expectExceptionMessageMatches('/' . \preg_quote('reads "nope"', '/') . '/');
 
         $tool->propsFor(['colorsSet' => 'brand']);
     }
