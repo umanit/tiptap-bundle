@@ -32,7 +32,8 @@ by `src/Toolbar/PlaygroundToolsBuilder.php` and added to the default toolbar by
   php bin/console importmap:require @hotwired/stimulus @intevation/tiptap-extension-office-paste @tiptap/core \
       @tiptap/extension-image @tiptap/extension-placeholder @tiptap/extension-subscript \
       @tiptap/extension-superscript @tiptap/extension-table @tiptap/extension-text-align @tiptap/starter-kit \
-      @tiptap/pm/model @tiptap/pm/state @tiptap/pm/view prosemirror-model@1.25.4
+      @tiptap/pm/model @tiptap/pm/state @tiptap/pm/view prosemirror-model@1.25.4 \
+      prosemirror-view/style/prosemirror.css prosemirror-gapcursor/style/gapcursor.css
   ```
 
   and map `@symfony/stimulus-bundle` and `@umanit/tiptap-bundle` (see `importmap.php`).
